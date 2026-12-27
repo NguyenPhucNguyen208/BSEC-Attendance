@@ -1,21 +1,14 @@
 from datetime import datetime, timedelta
-import re
-import gspread
-from google.oauth2.service_account import Credentials
 import streamlit as st
-from config import (
-    SCOPES,
-    SPREADSHEET_ID,
-    CREDENTIALS_FILE,
-    HEADER_ROW_INDEX,
-    COOLDOWN_SECONDS,
-    CANONICAL_COLUMNS,
-    NON_HW_COLUMNS,
-    FREE_TEXT_COLUMNS,
-    ESSAY_COUNT_SUFFIX,
-    COLUMN_ALIASES,
-)
 
+from config import (
+    CANONICAL_COLUMNS,
+    COOLDOWN_SECONDS,
+    ESSAY_COUNT_SUFFIX,
+    FREE_TEXT_COLUMNS,
+    HEADER_ROW_INDEX,
+    NON_HW_COLUMNS,
+)
 from sheets_service import (
     append_attendance_and_update_homework,
     build_attendance_row,
@@ -25,7 +18,6 @@ from sheets_service import (
     open_worksheets,
     read_records_safe,
 )
-
 
 def parse_bool(val):
     return normalize_text(val).upper() in {"TRUE", "1", "YES", "CÓ", "CO"}
